@@ -23,7 +23,8 @@ flowchart LR
 - `app/index.html` — sample static page served by Nginx.
 - `Dockerfile` — packages the sample page into an Nginx container.
 - `infra/` — Terraform for an ECR repository and an SSM-managed EC2 instance.
-- `/.github/workflows/aws-ec2-cicd.yml` — build, publish and deploy workflow.
+- `/.github/workflows/deploy.yml` — build, publish and deploy workflow.
+- `.github/workflows/terraform.yml` — automated Terraform formatting and validation.
 
 ## Prerequisites
 
@@ -35,7 +36,7 @@ flowchart LR
 
 ## 1. Provision infrastructure
 
-From `infra/`:
+From the repository root, run these commands in `infra/`:
 
 ```bash
 terraform init
@@ -67,7 +68,7 @@ Create an IAM role trusted by your GitHub repository. The role trust policy shou
     "Condition": {
       "StringEquals": {
         "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-        "token.actions.githubusercontent.com:sub": "repo:Prathamesh2400/Prathamesh2400:ref:refs/heads/main"
+        "token.actions.githubusercontent.com:sub": "repo:Prathamesh2400/aws-ec2-cicd:ref:refs/heads/main"
       }
     }
   }]
