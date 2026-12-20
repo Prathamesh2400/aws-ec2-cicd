@@ -1,13 +1,6 @@
 name: Build and deploy AWS EC2 portfolio demo
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - "infra/**"
-      - "Dockerfile"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
