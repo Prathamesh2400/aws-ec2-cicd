@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "aws-ec2-cicd/**"
-      - ".github/workflows/aws-ec2-cicd.yml"
+      - "app/**"
+      - "infra/**"
+      - "Dockerfile"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -19,10 +21,6 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: aws-ec2-cicd
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
